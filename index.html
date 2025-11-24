@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PULSE CLUB - La Boîte de Nuit Ultime</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .animate-pulse-custom {
+            animation: pulse 2s infinite;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                        url('https://sspark.genspark.ai/cfimages?u1=ETY%2FD%2FHwax3cTDFfrZ%2FUaI3rUcccldZnCFDzh8fsVxn%2F8Iz68Qc%2B9y7pxpr6%2Bi3A6fx6InTa3vVTvAVgNt%2F8pyoKnprqpd317PpNLPJdRtDyIaPFSt9ErUKN4diWqk5pZuPQg2R4czJWLVdf7Q%3D%3D&u2=tBdkC1NS8LJgZaQj&width=2560');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 255, 0.4);
+        }
+        
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 4px 20px rgba(255, 0, 255, 0.3);
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(255, 0, 255, 0.7), rgba(0, 255, 255, 0.7));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#ff00ff, #00ffff);
+            border-radius: 5px;
+        }
+        
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full z-50 px-6 py-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-3xl font-bold">
+                <span class="gradient-text">PULSE</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#accueil" class="hover:text-pink-500 transition-colors">Accueil</a>
+                <a href="#about" class="hover:text-pink-500 transition-colors">À Propos</a>
+                <a href="#events" class="hover:text-pink-500 transition-colors">Événements</a>
+                <a href="#gallery" class="hover:text-pink-500 transition-colors">Galerie</a>
+                <a href="#vip" class="hover:text-pink-500 transition-colors">VIP</a>
+                <a href="#contact" class="hover:text-pink-500 transition-colors">Contact</a>
+            </div>
+            <button class="md:hidden text-2xl" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-4">
+            <a href="#accueil" class="block hover:text-pink-500 transition-colors">Accueil</a>
+            <a href="#about" class="block hover:text-pink-500 transition-colors">À Propos</a>
+            <a href="#events" class="block hover:text-pink-500 transition-colors">Événements</a>
+            <a href="#gallery" class="block hover:text-pink-500 transition-colors">Galerie</a>
+            <a href="#vip" class="block hover:text-pink-500 transition-colors">VIP</a>
+            <a href="#contact" class="block hover:text-pink-500 transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-section flex items-center justify-center">
+        <div class="text-center px-4">
+            <h1 class="text-7xl md:text-9xl font-black mb-6 gradient-text" style="animation: fadeInUp 1s ease">
+                PULSE
+            </h1>
+            <p class="text-2xl md:text-4xl mb-8 font-light" style="animation: fadeInUp 1s ease 0.3s backwards">
+                Où la Nuit Prend Vie
+            </p>
+            <p class="text-lg md:text-xl mb-12 max-w-2xl mx-auto" style="animation: fadeInUp 1s ease 0.6s backwards">
+                Plongez dans l'expérience ultime de la vie nocturne avec les meilleurs DJs, une ambiance électrique et des soirées inoubliables
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" style="animation: fadeInUp 1s ease 0.9s backwards">
+                <a href="#events" class="bg-gradient-to-r from-pink-600 to-purple-600 px-8 py-4 rounded-full text-xl font-semibold neon-border hover:scale-105 transition-transform">
+                    Voir les Événements
+                </a>
+                <a href="#vip" class="border-2 border-cyan-500 px-8 py-4 rounded-full text-xl font-semibold hover:bg-cyan-500 hover:text-black transition-all">
+                    Réserver VIP
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-gradient-to-b from-black to-gray-900 section-reveal">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-16">
+                <span class="gradient-text">L'Expérience PULSE</span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-800 p-8 rounded-lg text-center">
+                    <div class="text-5xl mb-4 text-pink-500">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Meilleurs DJs</h3>
+                    <p class="text-gray-300">
+                        Les DJs les plus talentueux de la scène internationale pour une expérience sonore incomparable
+                    </p>
+                </div>
+                <div class="card-hover bg-gray-800 p-8 rounded-lg text-center">
+                    <div class="text-5xl mb-4 text-cyan-500">
+                        <i class="fas fa-champagne-glasses"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Service VIP</h3>
+                    <p class="text-gray-300">
+                        Des espaces VIP luxueux avec service personnalisé et carte premium pour une soirée d'exception
+                    </p>
+                </div>
+                <div class="card-hover bg-gray-800 p-8 rounded-lg text-center">
+                    <div class="text-5xl mb-4 text-purple-500">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Ambiance Électrique</h3>
+                    <p class="text-gray-300">
+                        Un système de lumières LED de pointe et une piste de danse qui pulse au rythme de la musique
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-20 px-6 bg-black section-reveal">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-16">
+                <span class="gradient-text">Événements à Venir</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Event 1 -->
+                <div class="card-hover bg-gray-900 rounded-lg overflow-hidden">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=DbbE8cld0camgrz264Sdkz%2Fr1%2FOLmqSTbFFCzvvX%2F9ugoQeTFNa7Bztk43NbMBgEC2UaGKwWl1RW%2BrVkcmz19IrH%2Fvdy6bImDj0BhJo%2FA5rs4QKaZJ2%2Fjuh1ycbIy62vDNckTmzxnhQt&u2=J81ICP5LmJ1O9laC&width=2560" alt="DJ Event" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="bg-pink-600 px-4 py-2 rounded">
+                                <div class="text-2xl font-bold">15</div>
+                                <div class="text-sm">DÉC</div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">DJ PULSE NIGHT</h3>
+                                <p class="text-gray-400">Guest: DJ Martin Garrix</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Une nuit électrisante avec l'un des meilleurs DJs du monde. Préparez-vous à vibrer !
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-pink-500 font-semibold">22h00 - 05h00</span>
+                            <button class="bg-gradient-to-r from-pink-600 to-purple-600 px-6 py-2 rounded-full hover:scale-105 transition-transform">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="card-hover bg-gray-900 rounded-lg overflow-hidden">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=byuFcxGXmbd5TOjz8KiRVXPP9V4oBQPF4pu3gq1U3EN%2BLvpGVaLsoyeolzMLhcj07rZazltL%2BSAHOhlJon58Es6ErdlluoAVHovDfFUcVXBsUGSz5HWJbGU930SkLCi1uKJZL4CGPNbwC1aaWYxVdUHV46LZo3h894AMN0n6c3JLo3IHtDk%3D&u2=a7Ep6MU36rxMrn5%2B&width=2560" alt="Party Night" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="bg-cyan-600 px-4 py-2 rounded">
+                                <div class="text-2xl font-bold">22</div>
+                                <div class="text-sm">DÉC</div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">NEON PARADISE</h3>
+                                <p class="text-gray-400">Theme Night</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Soirée à thème néon ! Venez habillés en fluo pour une nuit psychédélique inoubliable.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyan-500 font-semibold">23h00 - 06h00</span>
+                            <button class="bg-gradient-to-r from-cyan-600 to-blue-600 px-6 py-2 rounded-full hover:scale-105 transition-transform">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="card-hover bg-gray-900 rounded-lg overflow-hidden">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=v5izJdjVSD2AL9r2Pc1PtMtDvFUlW%2BKIv1fo1cYs8d4VyfdjetsByRWdrPtdyIPcL6ZSMGbZ7tZ97GTq93Le%2BUrIeJQ3iq6gY9aXdItBF8IGFD30TTqnU3Sw7ITe8ZzwdYd%2BHtOKpXKsf%2B3vVzd9lZ7q0EHIPiF0dcLBhW%2BAo3Ma9fcOe5nIC99vaHullU1VO2pRpFuUd1eUCgQwgyw306TtCZVskYR5dW%2ByIUs4530h0ckk8uTBYzQ5cbbLs49McI9S92Q0uWxVn935Sp2Fli%2Fl7wE%3D&u2=q7r6mv0zAht9Hwg8&width=2560" alt="NYE Party" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="bg-purple-600 px-4 py-2 rounded">
+                                <div class="text-2xl font-bold">31</div>
+                                <div class="text-sm">DÉC</div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">RÉVEILLON 2025</h3>
+                                <p class="text-gray-400">New Year's Eve</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Célébrez le nouvel an en grand ! Champagne, feux d'artifice et show exceptionnel.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-purple-500 font-semibold">21h00 - 07h00</span>
+                            <button class="bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2 rounded-full hover:scale-105 transition-transform">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 4 -->
+                <div class="card-hover bg-gray-900 rounded-lg overflow-hidden">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=P3JPhQ%2FxWaClB%2BnBfyS02ciGUF4ECO4TgtxqoTbtKYnaO9VcKSm1%2FJj9F6emdVH1nwhnPlc7JyYyxLdLafVPd9QvfVpG%2F1r1ypuk7FfM4FraeSqG8gxCR2p17R0Eup9IrYWgMJD3EGs%3D&u2=Sj4%2B5o7L1EuhKdA7&width=2560" alt="Saturday Night" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="bg-pink-600 px-4 py-2 rounded">
+                                <div class="text-2xl font-bold">07</div>
+                                <div class="text-sm">JAN</div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">SATURDAY FEVER</h3>
+                                <p class="text-gray-400">Soirée Hebdomadaire</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Notre soirée signature ! Les meilleurs hits et une ambiance de feu tous les samedis.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-pink-500 font-semibold">22h30 - 05h00</span>
+                            <button class="bg-gradient-to-r from-pink-600 to-purple-600 px-6 py-2 rounded-full hover:scale-105 transition-transform">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-6 bg-gradient-to-b from-black to-gray-900 section-reveal">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-16">
+                <span class="gradient-text">Galerie</span>
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=VplqjE6ZNAbLcu%2B3bEUSWChEMUUvktFeIvR5TX%2BN1gKhF1Tervd1YfbxwqU9BlkgQbUPShx0cUQb2w07Egr4q9rwzERaLjptlvTEzzvwdcWmzAEcSQPly%2F%2FQemJzQEHx6ahukSuo3lw%3D&u2=Yr9GkF1UPJrSTsUX&width=2560" alt="Dance Floor" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=wVXB8FVmA5H%2Fs1ZR0Z5%2BDlNQzFU8BDFRj2I7rXNX5uksi65XqJV%2BQjRUblyM3LgjThD4KS68xv8r5O3y38zc%2BjIk4qKl4mhCQUxIqairAtkkzyneajfsuaulkhbmW7SX%2B%2BXfv%2BhkJuRw%2B6LOzEdc3eC9RgAsU9GRcc6T56gc0GKpxMzHOt4qxZypk9H87A%2Fmix%2F3VM%2FWJd%2F1UJBn3pXylGc99b2xlRKBPs8wt58Bf3N0&u2=5Rm8cYk0yiVM1fUu&width=2560" alt="Luxury Interior" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=qhNVGJbEpFTWxGrV9rGJsOqZnuzIAeyVsH%2FAAqlT5nPDhe7GHdXxI9Np%2B7on0tYVYjXokhmkp%2BeL42EmY4TyN2R40xvSRbbLOrWKvpJ35qYTE8xqFCBxuJWb0yX8jBEU5NEL%2FOil870TCLA%3D&u2=U6wgTDIz9%2BzUC8c7&width=2560" alt="DJ Console" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=7Ny5NfpGp15GiuBUNuzf1uxBr1uXhSEVVOgTMSAHbuBlYEx2EZ5sgA%2FiHqa5UZEQoEtnGp6kAxSyPwsKwBSfpnVjCLPJfI2UZruVBTpvOsIHHQ8FwHyb7Hn%2BRzYrd3r5qVA5IR06lFzTDJ49l1cIgw%3D%3D&u2=S43Emmf3bfSoSXiy&width=2560" alt="Crowd" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=K1nFedM2H8ZAnGz%2FGsrxafT63hcj2hdL%2BRiAuNwK26OYpfQJXAkUM26pGVVj6OzMorsLnF4poIeBOVAGeHHg5n1vXYvE8oiCEb5kxE%2BIMs6MXta%2B875oqpNKk9wbSp0bI0rouHt9Tzjf23I7nulePhE%3D&u2=jwS8dtPF2cfKRacK&width=2560" alt="DJ Mixer" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=PVIGD7RE1pQGl5clxc0jlKWuDk%2Fg%2BytL9nssaQ7nbvWNIqCpHqVb6ORXTE%2FyPDYbK6omcWLebBOkGwWhBasukaCDhiLDOicxZwbg1BG97DIEKGXi8EOhybCWryY%2FOxHehfuQ0yI%3D&u2=C646Wjl9Th4NDp%2BG&width=2560" alt="Night Club" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=SyHWOFN0LndaB3JBl1sHxBhujSG3%2Fr%2FfWewDVSZZWPuwtcy%2B%2B3poYNgVZIfIUOcOrPvL%2FjQCtO%2BpYhf1ToserFw8hzzJy4UvbxEhyJA61E0sLNxq9q8KHaQCB6zl91e8gG7MYU6X4wMB6yHx%2FsekaQ4x7AQptDN6hR5wrOZ1jPNhmbC4Rb8%3D&u2=oVWlLytLkTUylObL&width=2560" alt="Party" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden h-64">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=TylVNDCPZXA42plEQQHhsOJca3jQ2Bm40ByEQ6qv1Y2sTIUOpDi2EYsnqg0GPXo3edJZfj%2F6aaNDK2aqcWItK%2BJ7s3u0k0h1blJykjU1G6k2kQJbMjlgudaDuUwCAQ%3D%3D&u2=Apb9qYXSP6EPaqxb&width=2560" alt="Dance Floor LED" class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus text-4xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Section -->
+    <section id="vip" class="py-20 px-6 bg-black section-reveal">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-16">
+                <span class="gradient-text">Expérience VIP</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://sspark.genspark.ai/cfimages?u1=rHooF0roy7V4XQioeGA%2BY6jFHPLXhP2pyiO68AudZq32k6f9RMV2lbnGuzk3dKGOxNuTrMU%2B1CD6NBmsLzqNhaJb90gmfG5JLZZnF5wJLbH9YpWypGxUXQUrpCvpbX%2FxAkShFkin%2F1SsZLh3sc8pjwt4kgXJwbE%2BRWS3tfTmpbudCM3Ahp7gPoUnK4YHrZl6EnsMEQHH%2BFgWVQZgJXhJMoskzaPIyY40t%2B5nM2vbqzOBRp4tfRxkoUEfT9%2FxJ0BOf80h&u2=kBG85gatMIA2sloa&width=2560" alt="VIP Lounge" class="rounded-lg neon-border">
+                </div>
+                <div>
+                    <h3 class="text-4xl font-bold mb-6">Vivez le Luxe Absolu</h3>
+                    <p class="text-xl text-gray-300 mb-8">
+                        Nos espaces VIP offrent une expérience exclusive avec service personnalisé, tables privées et vue imprenable sur la piste de danse.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-check-circle text-2xl text-pink-500 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">Tables Privées</h4>
+                                <p class="text-gray-300">Espaces exclusifs avec vue panoramique</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-check-circle text-2xl text-pink-500 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">Service Premium</h4>
+                                <p class="text-gray-300">Personnel dédié à votre service toute la soirée</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-check-circle text-2xl text-pink-500 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">Carte Exclusive</h4>
+                                <p class="text-gray-300">Champagnes et spiritueux premium</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-check-circle text-2xl text-pink-500 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">Accès Prioritaire</h4>
+                                <p class="text-gray-300">Entrée coupe-file et vestiaire privé</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bg-gradient-to-r from-pink-600 to-purple-600 px-8 py-4 rounded-full text-xl font-semibold neon-border hover:scale-105 transition-transform">
+                        Réserver une Table VIP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="py-20 px-6 bg-gradient-to-b from-black to-gray-900 section-reveal">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="text-5xl mb-4 text-pink-500">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Horaires</h3>
+                    <p class="text-gray-300 mb-2">Mercredi - Jeudi : 22h - 4h</p>
+                    <p class="text-gray-300 mb-2">Vendredi - Samedi : 22h - 6h</p>
+                    <p class="text-gray-300">Dimanche - Mardi : Fermé</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl mb-4 text-cyan-500">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Adresse</h3>
+                    <p class="text-gray-300 mb-2">123 Avenue des Champs-Élysées</p>
+                    <p class="text-gray-300 mb-2">75008 Paris, France</p>
+                    <p class="text-gray-300">Métro : Franklin D. Roosevelt</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl mb-4 text-purple-500">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Tarifs</h3>
+                    <p class="text-gray-300 mb-2">Entrée Standard : 20€</p>
+                    <p class="text-gray-300 mb-2">Entrée VIP : 50€</p>
+                    <p class="text-gray-300">Tables VIP : Sur réservation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-black section-reveal">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-16">
+                <span class="gradient-text">Contact & Réservations</span>
+            </h2>
+            <div class="bg-gray-900 rounded-lg p-8 neon-border">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-300 mb-2">Nom</label>
+                            <input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:border-pink-500 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 mb-2">Email</label>
+                            <input type="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:border-pink-500 focus:outline-none" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 mb-2">Téléphone</label>
+                        <input type="tel" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:border-pink-500 focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 mb-2">Type de Réservation</label>
+                        <select class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:border-pink-500 focus:outline-none">
+                            <option>Entrée Standard</option>
+                            <option>Entrée VIP</option>
+                            <option>Table VIP (2-4 personnes)</option>
+                            <option>Table VIP (5-8 personnes)</option>
+                            <option>Privatisation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 mb-2">Date Souhaitée</label>
+                        <input type="date" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:border-pink-500 focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 mb-2">Message</label>
+                        <textarea rows="4" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:border-pink-500 focus:outline-none" placeholder="Informations complémentaires..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-pink-600 to-purple-600 px-8 py-4 rounded-full text-xl font-semibold hover:scale-105 transition-transform">
+                        Envoyer la Demande
+                    </button>
+                </form>
+            </div>
+            <div class="mt-12 text-center">
+                <p class="text-xl text-gray-300 mb-4">Ou contactez-nous directement :</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <a href="tel:+33123456789" class="flex items-center gap-3 text-pink-500 hover:text-pink-400 transition-colors">
+                        <i class="fas fa-phone text-2xl"></i>
+                        <span class="text-xl">+33 1 23 45 67 89</span>
+                    </a>
+                    <a href="mailto:contact@pulseclub.fr" class="flex items-center gap-3 text-cyan-500 hover:text-cyan-400 transition-colors">
+                        <i class="fas fa-envelope text-2xl"></i>
+                        <span class="text-xl">contact@pulseclub.fr</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-800 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-3xl font-bold mb-4">
+                        <span class="gradient-text">PULSE</span>
+                    </h3>
+                    <p class="text-gray-400">
+                        La destination ultime pour une vie nocturne inoubliable à Paris.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Navigation</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#accueil" class="hover:text-pink-500 transition-colors">Accueil</a></li>
+                        <li><a href="#about" class="hover:text-pink-500 transition-colors">À Propos</a></li>
+                        <li><a href="#events" class="hover:text-pink-500 transition-colors">Événements</a></li>
+                        <li><a href="#gallery" class="hover:text-pink-500 transition-colors">Galerie</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#vip" class="hover:text-pink-500 transition-colors">VIP</a></li>
+                        <li><a href="#contact" class="hover:text-pink-500 transition-colors">Réservations</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition-colors">Privatisation</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition-colors">Billetterie</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Suivez-nous</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-3xl text-pink-500 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-3xl text-pink-500 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-3xl text-pink-500 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-3xl text-pink-500 hover:text-pink-400 transition-colors">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 PULSE Club. Tous droits réservés. | <a href="#" class="hover:text-pink-500">Mentions Légales</a> | <a href="#" class="hover:text-pink-500">CGU</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
